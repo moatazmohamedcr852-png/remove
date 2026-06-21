@@ -1,0 +1,556 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   RE-MOVE / RehabAssist-ESP32 — Clinical Calm Design Language
+   Shell White · Warm Gray · Titanium · Joint Charcoal
+   Accent: Sage Green (Human Progress direction)
+   (Designed by hand — NOT AI-template blue/black)
+   ============================================================ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-fraunces);
+  --font-mono: var(--font-space-mono);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Re-Move semantic warm tokens */
+  --color-coral: var(--coral);
+  --color-marigold: var(--marigold);
+  --color-sage: var(--sage);
+  --color-rust: var(--rust);
+  --color-cocoa: var(--cocoa);
+  --color-cream: var(--cream);
+  --color-clay: var(--clay);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 12px);
+}
+
+:root {
+  --radius: 0.85rem;
+
+  /* Backgrounds — Shell White & Warm Gray */
+  --background: #FAF8F5;            /* Shell White — primary background */
+  --foreground: #1B2027;            /* Joint Charcoal — primary typography */
+
+  --card: #FFFFFF;                  /* pure white card on shell */
+  --card-foreground: #1B2027;
+  --popover: #FFFFFF;
+  --popover-foreground: #1B2027;
+
+  /* Primary = Sage Green (Human Progress accent) */
+  --primary: #6B8F71;               /* Sage Green */
+  --primary-foreground: #FAF8F5;
+
+  /* Secondary = Titanium (structural) */
+  --secondary: #9398A0;             /* Titanium */
+  --secondary-foreground: #FAF8F5;
+
+  --muted: #ECE8E1;                 /* Warm Gray — subtle surface */
+  --muted-foreground: #5C6470;      /* Titanium-dark text */
+
+  /* Accent = Sage Green (single accent — Human Progress) */
+  --accent: #6B8F71;                /* Sage Green */
+  --accent-foreground: #FAF8F5;
+
+  --destructive: #A85A4F;           /* muted clay-red for safety alerts */
+  --border: #D9D5CE;                /* Warm Gray-light border (titanium-tinted) */
+  --input: #D9D5CE;
+  --ring: #6B8F71;
+
+  /* Named palette tokens (kept for back-compat with components) */
+  --coral: #6B8F71;        /* primary accent — Sage Green */
+  --marigold: #9398A0;     /* structural secondary — Titanium */
+  --sage: #87A88E;         /* lighter sage for tints */
+  --rust: #4F6B54;         /* darker sage for depth */
+  --cocoa: #1B2027;        /* Joint Charcoal — primary text */
+  --cream: #FAF8F5;        /* Shell White — primary background */
+  --clay: #ECE8E1;         /* Warm Gray — subtle surface */
+}
+
+.dark {
+  --background: #1B2027;            /* Joint Charcoal */
+  --foreground: #FAF8F5;            /* Shell White */
+  --card: #2A3038;
+  --card-foreground: #FAF8F5;
+  --popover: #2A3038;
+  --popover-foreground: #FAF8F5;
+  --primary: #87A88E;                /* lighter sage on dark */
+  --primary-foreground: #1B2027;
+  --secondary: #5C6470;              /* Titanium-dark */
+  --secondary-foreground: #FAF8F5;
+  --muted: #2A3038;
+  --muted-foreground: #B5BAC2;
+  --accent: #87A88E;
+  --accent-foreground: #1B2027;
+  --destructive: #C97A6E;
+  --border: #3A4048;
+  --input: #3A4048;
+  --ring: #87A88E;
+
+  --coral: #87A88E;
+  --marigold: #B5BAC2;
+  --sage: #A0BFA6;
+  --rust: #6B8F71;
+  --cocoa: #FAF8F5;
+  --cream: #1B2027;
+  --clay: #2A3038;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html, body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter), system-ui, sans-serif;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  @media (max-width: 1024px) {
+    html, body {
+      overflow: auto !important;
+      overscroll-behavior: auto !important;
+    }
+  }
+  body {
+    /* Subtle, calm gradient — sage warmth, never a glow */
+    background:
+      radial-gradient(ellipse 70% 60% at 20% 0%, rgba(107, 143, 113, 0.06), transparent 55%),
+      radial-gradient(ellipse 60% 50% at 90% 100%, rgba(147, 152, 160, 0.08), transparent 55%),
+      var(--background);
+    min-height: 100vh;
+  }
+}
+
+/* ============================================================
+   RE-MOVE — Display & UI typography
+   ============================================================ */
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 50, "WONK" 0;
+}
+.font-mono-display {
+  font-family: var(--font-space-mono), ui-monospace, monospace;
+}
+
+/* ============================================================
+   Horizontal navigation track
+   ============================================================ */
+
+.remove-track {
+  display: flex;
+  flex-direction: row;
+  width: max-content;
+  height: 100vh;
+  will-change: transform;
+}
+
+.remove-panel {
+  width: 100vw;
+  height: 100vh;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Scrollbar (when individual panels scroll internally) */
+.remove-inner-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: var(--coral) transparent;
+}
+.remove-inner-scroll::-webkit-scrollbar { width: 6px; }
+.remove-inner-scroll::-webkit-scrollbar-thumb {
+  background: var(--coral);
+  border-radius: 4px;
+}
+.remove-inner-scroll::-webkit-scrollbar-track { background: transparent; }
+
+@media (max-width: 1024px) {
+  .remove-track {
+    flex-direction: column !important;
+    width: 100vw !important;
+    height: auto !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .remove-panel {
+    width: 100vw !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow: visible !important;
+  }
+  .remove-inner-scroll {
+    overflow: visible !important;
+    height: auto !important;
+  }
+}
+
+/* ============================================================
+   Custom cursor
+   ============================================================ */
+
+.remove-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--coral);  /* sage */
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: multiply;
+  transition: transform 0.15s ease-out, width 0.25s, height 0.25s, background 0.25s;
+  transform: translate(-50%, -50%);
+}
+.remove-cursor.is-hovering {
+  width: 44px;
+  height: 44px;
+  background: var(--sage);  /* lighter sage */
+  opacity: 0.55;
+}
+.remove-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--cocoa);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  opacity: 0.35;
+}
+@media (pointer: coarse) {
+  .remove-cursor, .remove-cursor-ring { display: none; }
+}
+
+/* ============================================================
+   Noise overlay (film grain — gives the "human" texture)
+   ============================================================ */
+
+.remove-noise {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: multiply;
+}
+
+/* ============================================================
+   Side navigation dots
+   ============================================================ */
+
+.remove-side-nav {
+  position: fixed;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+@media (max-width: 1024px) {
+  .remove-side-nav {
+    display: none !important;
+  }
+}
+.remove-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1.5px solid var(--cocoa);
+  opacity: 0.45;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+.remove-dot:hover { opacity: 1; transform: scale(1.2); }
+.remove-dot.is-active {
+  background: var(--coral);
+  border-color: var(--coral);
+  opacity: 1;
+  transform: scale(1.4);
+  box-shadow: 0 0 0 6px rgba(107, 143, 113, 0.18);
+}
+.remove-dot-label {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%) translateX(8px);
+  white-space: nowrap;
+  font-family: var(--font-space-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cocoa);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  background: var(--cream);
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.remove-dot:hover .remove-dot-label {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* ============================================================
+   Top progress bar
+   ============================================================ */
+
+.remove-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--coral);  /* single sage accent — no rainbow */
+  z-index: 60;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 1px 6px rgba(107, 143, 113, 0.35);
+}
+
+/* ============================================================
+   Reveal animations
+   ============================================================ */
+
+.remove-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.remove-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.remove-reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.remove-reveal-stagger.is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+.remove-reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0.05s; }
+.remove-reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 0.15s; }
+.remove-reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 0.25s; }
+.remove-reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 0.35s; }
+.remove-reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 0.45s; }
+.remove-reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 0.55s; }
+
+/* Char/word split reveal */
+.remove-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.5em) rotate(8deg);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.remove-char.is-visible {
+  opacity: 1;
+  transform: translateY(0) rotate(0);
+}
+
+/* ============================================================
+   Hero parallax cards
+   ============================================================ */
+
+.hero-row {
+  display: flex;
+  gap: 4rem;
+  padding: 1rem 0;
+  will-change: transform;
+}
+.hero-card {
+  position: relative;
+  width: 22rem;
+  height: 28rem;
+  flex-shrink: 0;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow:
+    0 4px 12px rgba(27, 32, 39, 0.10),
+    0 24px 60px rgba(27, 32, 39, 0.16);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s ease;
+}
+.hero-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow:
+    0 8px 24px rgba(27, 32, 39, 0.15),
+    0 40px 90px rgba(107, 143, 113, 0.22);
+}
+.hero-card img,
+.hero-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ============================================================
+   Marquee / scrolling text
+   ============================================================ */
+
+@keyframes remove-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.remove-marquee {
+  display: flex;
+  width: max-content;
+  animation: remove-marquee 32s linear infinite;
+}
+.remove-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ============================================================
+   Orbital timeline (Features section)
+   ============================================================ */
+
+@keyframes remove-pulse-soft {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes remove-ping-soft {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* ============================================================
+   Glass / warm cards
+   ============================================================ */
+
+.remove-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(147, 152, 160, 0.25);
+  box-shadow:
+    0 2px 8px rgba(27, 32, 39, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.remove-glass-dark {
+  background: rgba(27, 32, 39, 0.85);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(107, 143, 113, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.30);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+
+.remove-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 1rem 2rem;
+  background: var(--coral);              /* Sage Green primary */
+  color: var(--cream);
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 10px 30px rgba(107, 143, 113, 0.25);
+  cursor: pointer;
+}
+.remove-btn-primary:hover {
+  background: var(--rust);                /* darker sage */
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(79, 107, 84, 0.35);
+}
+.remove-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 1.75rem;
+  background: transparent;
+  color: var(--cocoa);
+  border: 1.5px solid var(--cocoa);
+  border-radius: 999px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.remove-btn-ghost:hover {
+  background: var(--cocoa);
+  color: var(--cream);
+}
+
+/* ============================================================
+   Utility
+   ============================================================ */
+
+.remove-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.875rem;
+  border-radius: 999px;
+  background: rgba(107, 143, 113, 0.10);
+  color: var(--coral);
+  font-family: var(--font-space-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border: 1px solid rgba(107, 143, 113, 0.28);
+}
+
+.text-stroke-cocoa {
+  -webkit-text-stroke: 1.5px var(--cocoa);
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .remove-marquee,
+  .remove-cursor,
+  .remove-cursor-ring { animation: none !important; }
+  .remove-reveal,
+  .remove-reveal-stagger > *,
+  .remove-char { opacity: 1 !important; transform: none !important; }
+  .remove-track { transition: none !important; }
+}
