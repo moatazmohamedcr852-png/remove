@@ -196,6 +196,12 @@
 .remove-inner-scroll::-webkit-scrollbar-track { background: transparent; }
 
 @media (max-width: 1024px) {
+  html {
+    scroll-behavior: smooth;
+  }
+  main {
+    min-height: 100svh;
+  }
   .remove-track {
     flex-direction: column !important;
     width: 100vw !important;
@@ -206,12 +212,62 @@
   .remove-panel {
     width: 100vw !important;
     height: auto !important;
-    min-height: 100vh !important;
+    min-height: 100svh !important;
     overflow: visible !important;
+    position: relative !important;
   }
   .remove-inner-scroll {
     overflow: visible !important;
     height: auto !important;
+    position: relative !important;
+  }
+  .remove-panel > .absolute.inset-0.remove-inner-scroll,
+  .remove-panel > .absolute.inset-0 {
+    position: relative !important;
+    inset: auto !important;
+  }
+  .remove-panel footer.absolute {
+    position: relative !important;
+  }
+  /* Smoother reveal animations on mobile */
+  .remove-reveal {
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.33, 1, 0.68, 1),
+                transform 0.7s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  /* Hero cards: smaller on mobile */
+  .hero-card {
+    width: clamp(10rem, 46vw, 14rem) !important;
+    height: clamp(13rem, 58vw, 18rem) !important;
+    border-radius: 1rem !important;
+  }
+  .hero-row {
+    gap: 1rem !important;
+    padding: 0.5rem 0 !important;
+  }
+  .remove-btn-primary,
+  .remove-btn-ghost {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.875rem 1.125rem;
+    white-space: normal;
+    text-align: center;
+  }
+  .remove-tag {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (max-width: 640px) {
+  .remove-noise {
+    opacity: 0.03;
+  }
+  .remove-progress {
+    height: 3px;
   }
 }
 

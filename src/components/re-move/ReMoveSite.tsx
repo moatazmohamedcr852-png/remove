@@ -63,10 +63,7 @@ export default function ReMoveSite() {
 
     setIsTransitioning(true);
     setActiveIndex(clamped);
-    if (trackRef.current) {
-      trackRef.current.style.transform = `translateX(-${clamped * 100}vw)`;
-    }
-    window.setTimeout(() => setIsTransitioning(false), 1100);
+    window.setTimeout(() => setIsTransitioning(false), 1200);
   }, [activeIndex, isTransitioning]);
 
   // Wheel-driven horizontal navigation (vertical wheel → horizontal slide)
@@ -191,8 +188,8 @@ export default function ReMoveSite() {
         ref={trackRef}
         className="remove-track"
         style={{
-          transform: `translateX(0)`,
-          transition: "transform 1100ms cubic-bezier(0.76, 0, 0.24, 1)",
+          transform: isMobile ? "none" : `translateX(-${activeIndex * 100}vw)`,
+          transition: "transform 1200ms cubic-bezier(0.76, 0, 0.24, 1)",
         }}
       >
         <Hero active={activeIndex === 0} onNext={() => goToPanel(1)} />

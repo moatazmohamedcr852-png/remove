@@ -135,7 +135,7 @@ export default function Buy({ active, onContact }: BuyProps) {
       }}
     >
       <div className="absolute inset-0 remove-inner-scroll">
-        <div className="min-h-full flex flex-col px-8 md:px-12 lg:px-20 py-20 lg:py-24">
+        <div className="min-h-full flex flex-col px-5 sm:px-8 md:px-12 lg:px-20 py-24 lg:py-24">
 
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
@@ -143,11 +143,11 @@ export default function Buy({ active, onContact }: BuyProps) {
               <Beaker size={11} strokeWidth={2.5} />
               Pilot · Department · Research
             </span>
-            <h2 className="font-display text-5xl md:text-7xl mt-6 leading-[1.05] tracking-tight" style={{ color: "var(--cocoa)" }}>
+            <h2 className="font-display text-4xl sm:text-5xl md:text-7xl mt-6 leading-[1.05] tracking-tight" style={{ color: "var(--cocoa)" }}>
               Three pathways <br />
               <em className="italic" style={{ color: "var(--coral)" }}>to bring Re-Move in.</em>
             </h2>
-            <p className="mt-6 text-lg md:text-xl leading-relaxed" style={{ color: "var(--cocoa)", opacity: 0.78 }}>
+            <p className="mt-6 text-base sm:text-lg md:text-xl leading-relaxed" style={{ color: "var(--cocoa)", opacity: 0.78 }}>
               Re-Move is currently deployed in clinical pilots across four EU rehabilitation centres.
               Pick the pathway that fits your team — every pathway includes the device, the portal,
               and direct access to our clinical and engineering team.
@@ -165,7 +165,7 @@ export default function Buy({ active, onContact }: BuyProps) {
                 transition={{ delay: i * 0.12, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                 onMouseEnter={() => setHoveredPlan(plan.id)}
                 onMouseLeave={() => setHoveredPlan(null)}
-                className={`relative rounded-3xl overflow-hidden transition-all duration-500 ${
+                className={`relative rounded-2xl md:rounded-3xl overflow-hidden transition-all duration-500 ${
                   plan.featured ? "lg:scale-105 lg:-my-2" : ""
                 }`}
                 style={{
@@ -189,8 +189,8 @@ export default function Buy({ active, onContact }: BuyProps) {
                   />
                 )}
 
-                <div className="p-7 md:p-9 flex flex-col h-full min-h-[34rem]">
-                  <div className="flex items-center justify-between mb-1">
+                <div className="p-6 sm:p-7 md:p-9 flex flex-col h-full min-h-[31rem] md:min-h-[34rem]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
                     <span
                       className="font-mono-display text-[10px] tracking-widest uppercase flex items-center gap-2"
                       style={{ color: plan.color }}
@@ -218,7 +218,7 @@ export default function Buy({ active, onContact }: BuyProps) {
                     <span className="font-mono-display text-base" style={{ opacity: 0.6 }}>
                       {plan.currency}
                     </span>
-                    <span className="font-display text-3xl md:text-4xl" style={{ color: plan.color, fontWeight: 600 }}>
+                    <span className="font-display text-3xl md:text-4xl break-words" style={{ color: plan.color, fontWeight: 600 }}>
                       {plan.price}
                     </span>
                   </div>
@@ -294,13 +294,13 @@ export default function Buy({ active, onContact }: BuyProps) {
           </div>
 
           {/* ---------- FAQ ---------- */}
-          <div className="mt-24 max-w-4xl mx-auto w-full">
+          <div className="mt-20 md:mt-24 max-w-4xl mx-auto w-full">
             <div className="text-center mb-12">
               <span className="remove-tag">
                 <HelpCircle size={11} strokeWidth={2.5} />
                 Frequently asked
               </span>
-              <h3 className="font-display text-4xl md:text-5xl mt-6 leading-tight" style={{ color: "var(--cocoa)" }}>
+              <h3 className="font-display text-3xl sm:text-4xl md:text-5xl mt-6 leading-tight" style={{ color: "var(--cocoa)" }}>
                 The questions <br />
                 <em className="italic" style={{ color: "var(--coral)" }}>we hear most.</em>
               </h3>

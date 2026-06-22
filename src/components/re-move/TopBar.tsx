@@ -17,7 +17,7 @@ export default function TopBar({ activeIndex, onNavigate, panelCount }: TopBarPr
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-6 md:px-10 py-5 transition-all duration-500"
+      className="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-6 md:px-10 py-5 transition-all duration-500 bg-gradient-to-b from-[var(--background)]/80 to-transparent"
       style={{
         transform: scrolled ? 'translateY(0)' : 'translateY(0)',
       }}

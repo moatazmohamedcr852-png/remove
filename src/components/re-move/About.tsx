@@ -40,7 +40,7 @@ export default function About({ active }: AboutProps) {
         <div className="relative min-h-full flex flex-col">
 
           {/* ---------- Top — Problem Statement + Solution Overview ---------- */}
-          <div className="min-h-screen flex items-center px-8 md:px-16 lg:px-24 py-24 relative">
+          <div className="min-h-screen flex items-center px-5 sm:px-8 md:px-16 lg:px-24 py-24 relative">
             <div
               aria-hidden
               className="absolute top-1/4 right-10 w-72 h-72 rounded-full opacity-15 blur-3xl"
@@ -54,14 +54,14 @@ export default function About({ active }: AboutProps) {
                   Chapter 01 · Problem & Solution
                 </span>
 
-                <h2 className="font-display text-5xl md:text-7xl leading-[1.05] tracking-tight" style={{ color: "var(--cocoa)" }}>
+                <h2 className="font-display text-4xl sm:text-5xl md:text-7xl leading-[1.05] tracking-tight" style={{ color: "var(--cocoa)" }}>
                   Recovery stops <br />
                   when the <em className="italic" style={{ color: "var(--coral)" }}>clinic closes.</em>
                   <br />
                   We fix that.
                 </h2>
 
-                <div className="space-y-5 text-lg leading-relaxed" style={{ color: "var(--cocoa)", opacity: 0.85 }}>
+                <div className="space-y-5 text-base sm:text-lg leading-relaxed" style={{ color: "var(--cocoa)", opacity: 0.85 }}>
                   <p>
                     After a stroke, surgery, or orthopedic injury, patients are sent home with a folded
                     sheet of paper describing prescribed arm exercises. Within two weeks, more than half
@@ -79,7 +79,7 @@ export default function About({ active }: AboutProps) {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-6 pt-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 pt-4">
                   <Stat number="42%" label="Drop in home-exercise compliance by week 2 (Stroke journal, 2023)" />
                   <Stat number="6" label="Degrees of freedom sensed — shoulder + elbow" />
                   <Stat number="3" label="Operation modes — Record · Assist · Calibrate" />
@@ -140,14 +140,14 @@ export default function About({ active }: AboutProps) {
           </div>
 
           {/* ---------- How It Works — system architecture ---------- */}
-          <div className="px-8 md:px-16 lg:px-24 py-24" style={{ background: "var(--clay)" }}>
+          <div className="px-5 sm:px-8 md:px-16 lg:px-24 py-20 md:py-24" style={{ background: "var(--clay)" }}>
             <div className="max-w-7xl mx-auto">
               <div className="mb-16 max-w-2xl">
                 <span className="remove-tag">
                   <Cpu size={11} strokeWidth={2.5} />
                   How it works
                 </span>
-                <h3 className="font-display text-4xl md:text-5xl mt-6 leading-tight" style={{ color: "var(--cocoa)" }}>
+                <h3 className="font-display text-3xl sm:text-4xl md:text-5xl mt-6 leading-tight" style={{ color: "var(--cocoa)" }}>
                   Four layers, <br />
                   <em className="italic" style={{ color: "var(--coral)" }}>one closed loop.</em>
                 </h3>
@@ -225,14 +225,14 @@ export default function About({ active }: AboutProps) {
           </div>
 
           {/* ---------- Patient journey — three phases ---------- */}
-          <div className="px-8 md:px-16 lg:px-24 py-24">
+          <div className="px-5 sm:px-8 md:px-16 lg:px-24 py-20 md:py-24">
             <div className="max-w-7xl mx-auto">
               <div className="mb-14 max-w-2xl">
                 <span className="remove-tag">
                   <ShieldCheck size={11} strokeWidth={2.5} />
                   Patient journey
                 </span>
-                <h3 className="font-display text-4xl md:text-5xl mt-6 leading-tight" style={{ color: "var(--cocoa)" }}>
+                <h3 className="font-display text-3xl sm:text-4xl md:text-5xl mt-6 leading-tight" style={{ color: "var(--cocoa)" }}>
                   From prescription <br />
                   <em className="italic" style={{ color: "var(--coral)" }}>to recovery milestone.</em>
                 </h3>
@@ -295,7 +295,7 @@ export default function About({ active }: AboutProps) {
           </div>
 
           {/* ---------- Closing value statement ---------- */}
-          <div className="min-h-[70vh] grid place-items-center px-8 py-24 relative">
+          <div className="min-h-[70vh] grid place-items-center px-5 sm:px-8 py-20 md:py-24 relative">
             <div
               aria-hidden
               className="absolute inset-0 opacity-15"
@@ -311,12 +311,12 @@ export default function About({ active }: AboutProps) {
               transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
             >
               <span
-                className="font-display text-7xl block leading-none mb-4"
+                className="font-display text-5xl sm:text-7xl block leading-none mb-4"
                 style={{ color: "var(--coral)", opacity: 0.4 }}
               >
                 "
               </span>
-              <p className="font-display text-3xl md:text-4xl leading-tight italic" style={{ color: "var(--cocoa)" }}>
+              <p className="font-display text-2xl sm:text-3xl md:text-4xl leading-tight italic" style={{ color: "var(--cocoa)" }}>
                 We did not build another fitness wearable. We built a clinically-prescribed companion that
                 turns the patient’s living room into a safe extension of the clinic — and gives the
                 therapist the data they were never able to collect before.

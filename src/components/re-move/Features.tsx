@@ -116,11 +116,11 @@ export default function Features({ active }: FeaturesProps) {
         <div className="relative min-h-full flex flex-col">
 
           {/* ---------- A. Three Modes — orbital timeline ---------- */}
-          <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 items-center px-8 lg:px-16 py-16 lg:py-12 gap-8">
+          <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 items-center px-5 sm:px-8 lg:px-16 py-24 lg:py-12 gap-6 lg:gap-8">
 
             {/* Left side — orbital timeline (only 3 nodes for the 3 modes) */}
-            <div className="relative flex items-center justify-center p-4 lg:p-8">
-              <div className="relative w-full max-w-[32rem] aspect-square" style={{ perspective: "1200px" }}>
+            <div className="relative flex items-center justify-center p-2 sm:p-4 lg:p-8">
+              <div className="relative w-full max-w-[20rem] sm:max-w-[28rem] lg:max-w-[32rem] aspect-square" style={{ perspective: "1200px" }}>
                 {/* Outer ring decorations */}
                 <div
                   className="absolute inset-[8%] rounded-full border"
@@ -143,11 +143,11 @@ export default function Features({ active }: FeaturesProps) {
                     transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                   >
                     <div
-                      className="absolute w-44 h-44 rounded-full opacity-25 blur-2xl"
+                      className="absolute w-32 h-32 sm:w-44 sm:h-44 rounded-full opacity-25 blur-2xl"
                       style={{ background: `radial-gradient(circle, ${activeMode.color}, transparent 70%)` }}
                     />
                     <div
-                      className="absolute w-32 h-32 rounded-full border-2 opacity-50"
+                      className="absolute w-24 h-24 sm:w-32 sm:h-32 rounded-full border-2 opacity-50"
                       style={{ borderColor: activeMode.color, animation: "remove-ping-soft 2.5s ease-out infinite" }}
                     />
                     <motion.div
@@ -155,13 +155,13 @@ export default function Features({ active }: FeaturesProps) {
                       initial={{ scale: 0.7, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                      className="relative w-24 h-24 rounded-full grid place-items-center"
+                      className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full grid place-items-center"
                       style={{
                         background: `linear-gradient(135deg, ${activeMode.color}, var(--cocoa))`,
                         boxShadow: `0 12px 40px ${activeMode.color}55, inset 0 1px 0 rgba(255,255,255,0.3)`,
                       }}
                     >
-                      <activeMode.icon size={32} color="var(--cream)" strokeWidth={1.5} />
+                      <activeMode.icon size={28} color="var(--cream)" strokeWidth={1.5} />
                     </motion.div>
                   </motion.div>
                 </div>
@@ -178,8 +178,8 @@ export default function Features({ active }: FeaturesProps) {
                     const angle = (index / MODES.length) * 360;
                     const radian = (angle * Math.PI) / 180;
                     const radius = 42;
-                    const x = 50 + radius * Math.cos(radian);
-                    const y = 50 + radius * Math.sin(radian);
+                    const x = Math.round((50 + radius * Math.cos(radian)) * 10000) / 10000;
+                    const y = Math.round((50 + radius * Math.sin(radian)) * 10000) / 10000;
                     const Icon = mode.icon;
                     const isActive = mode.id === activeId;
                     return (
@@ -199,7 +199,7 @@ export default function Features({ active }: FeaturesProps) {
                           aria-label={mode.title}
                         >
                           <div
-                            className="absolute w-16 h-16 rounded-full opacity-0 transition-opacity duration-500"
+                            className="absolute w-12 h-12 sm:w-16 sm:h-16 rounded-full opacity-0 transition-opacity duration-500"
                             style={{
                               background: `radial-gradient(circle, ${mode.color}55, transparent 70%)`,
                               opacity: isActive ? 1 : 0,
@@ -207,7 +207,7 @@ export default function Features({ active }: FeaturesProps) {
                           />
                           {isActive && (
                             <span
-                              className="absolute w-14 h-14 rounded-full border-2"
+                              className="absolute w-11 h-11 sm:w-14 sm:h-14 rounded-full border-2"
                               style={{
                                 borderColor: mode.color,
                                 animation: "remove-ping-soft 2s ease-out infinite",
@@ -215,7 +215,7 @@ export default function Features({ active }: FeaturesProps) {
                             />
                           )}
                           <motion.div
-                            className="relative w-12 h-12 rounded-full grid place-items-center border-2"
+                            className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full grid place-items-center border-2"
                             animate={{ scale: isActive ? 1.25 : 1 }}
                             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                             style={{
@@ -227,13 +227,13 @@ export default function Features({ active }: FeaturesProps) {
                             }}
                           >
                             <Icon
-                              size={18}
+                              size={16}
                               color={isActive ? "var(--cream)" : "var(--cocoa)"}
                               strokeWidth={1.75}
                             />
                           </motion.div>
                           <span
-                            className="absolute top-full mt-3 font-mono-display text-[10px] tracking-widest uppercase whitespace-nowrap transition-opacity duration-300"
+                            className="absolute top-full mt-2 hidden sm:inline font-mono-display text-[10px] tracking-widest uppercase whitespace-nowrap transition-opacity duration-300"
                             style={{
                               color: "var(--cocoa)",
                               opacity: isActive ? 1 : 0.5,
@@ -250,7 +250,7 @@ export default function Features({ active }: FeaturesProps) {
             </div>
 
             {/* Right side — active mode detail */}
-            <div className="relative flex items-center px-4 lg:px-12 py-8 lg:py-12">
+            <div className="relative flex items-center px-0 sm:px-4 lg:px-12 py-4 lg:py-12">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeMode.id}
@@ -266,13 +266,13 @@ export default function Features({ active }: FeaturesProps) {
                   </span>
 
                   <h2
-                    className="font-display text-5xl md:text-6xl mt-6 leading-[1.05] tracking-tight"
+                    className="font-display text-4xl sm:text-5xl md:text-6xl mt-6 leading-[1.05] tracking-tight"
                     style={{ color: "var(--cocoa)" }}
                   >
                     {activeMode.title}
                   </h2>
 
-                  <p className="font-display italic text-xl md:text-2xl mt-3" style={{ color: activeMode.color }}>
+                  <p className="font-display italic text-lg sm:text-xl md:text-2xl mt-3" style={{ color: activeMode.color }}>
                     {activeMode.tagline}
                   </p>
 
@@ -300,7 +300,7 @@ export default function Features({ active }: FeaturesProps) {
                     </div>
                   </div>
 
-                  <div className="mt-10 flex items-center gap-3">
+                  <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-3">
                     <span className="font-mono-display text-[10px] tracking-widest uppercase" style={{ color: "var(--cocoa)", opacity: 0.5 }}>
                       Tap a node · or wait ·
                     </span>

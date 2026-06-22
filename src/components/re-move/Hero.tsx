@@ -36,7 +36,10 @@ const ROW_C = [
 export default function Hero({ active, onNext }: HeroProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
-  const [time, setTime] = useState(0);
+  const rowARef = useRef<HTMLDivElement>(null);
+  const rowBRef = useRef<HTMLDivElement>(null);
+  const rowCRef = useRef<HTMLDivElement>(null);
+  const timeRef = useRef(0);
 
   // Mouse parallax
   const mouseX = useMotionValue(0);
@@ -51,12 +54,18 @@ export default function Hero({ active, onNext }: HeroProps) {
   const rotateZ = useTransform(sx, [-0.5, 0.5], [-1.5, 1.5]);
   const opacity = useTransform(sy, [-0.5, 0.5], [0.85, 1]);
 
+  const drift = (offset: number, speed: number) => Math.sin((timeRef.current * speed + offset) * 0.5) * 18;
+
   useEffect(() => {
     setMounted(true);
     let raf: number;
     let start = performance.now();
     const loop = (now: number) => {
-      setTime((now - start) / 1000);
+      timeRef.current = (now - start) / 1000;
+      // Update marginLeft via refs to avoid re-renders and hydration mismatches
+      if (rowARef.current) rowARef.current.style.marginLeft = `${drift(0, 0.3)}px`;
+      if (rowBRef.current) rowBRef.current.style.marginLeft = `${drift(2, 0.25)}px`;
+      if (rowCRef.current) rowCRef.current.style.marginLeft = `${drift(4, 0.35)}px`;
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
@@ -77,8 +86,6 @@ export default function Hero({ active, onNext }: HeroProps) {
     container.addEventListener('mousemove', handleMove);
     return () => container.removeEventListener('mousemove', handleMove);
   }, [mouseX, mouseY]);
-
-  const drift = (offset: number, speed: number) => Math.sin((time * speed + offset) * 0.5) * 18;
 
   return (
     <section
@@ -104,7 +111,7 @@ export default function Hero({ active, onNext }: HeroProps) {
 
       {/* Parallax rows */}
       <motion.div
-        className="absolute inset-0 flex flex-col justify-center gap-6"
+        className="absolute inset-0 flex flex-col justify-center gap-4 md:gap-6 opacity-55 sm:opacity-70 md:opacity-100"
         style={{
           rotateX,
           rotateZ,
@@ -117,8 +124,9 @@ export default function Hero({ active, onNext }: HeroProps) {
         transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
       >
         <motion.div
+          ref={rowARef}
           className="hero-row"
-          style={{ x: rowAX, marginLeft: `${drift(0, 0.3)}px` }}
+          style={{ x: rowAX }}
         >
           {[...ROW_A, ...ROW_A].map((card, i) => (
             <HeroCard key={`a-${i}`} card={card} index={i} mounted={mounted} />
@@ -126,8 +134,9 @@ export default function Hero({ active, onNext }: HeroProps) {
         </motion.div>
 
         <motion.div
+          ref={rowBRef}
           className="hero-row"
-          style={{ x: rowBX, marginLeft: `${drift(2, 0.25)}px`, opacity: 0.75 }}
+          style={{ x: rowBX, opacity: 0.75 }}
         >
           {[...ROW_B, ...ROW_B].map((card, i) => (
             <HeroCard key={`b-${i}`} card={card} index={i} mounted={mounted} />
@@ -135,8 +144,9 @@ export default function Hero({ active, onNext }: HeroProps) {
         </motion.div>
 
         <motion.div
+          ref={rowCRef}
           className="hero-row"
-          style={{ x: rowCX, marginLeft: `${drift(4, 0.35)}px` }}
+          style={{ x: rowCX }}
         >
           {[...ROW_C, ...ROW_C].map((card, i) => (
             <HeroCard key={`c-${i}`} card={card} index={i} mounted={mounted} />
@@ -145,7 +155,7 @@ export default function Hero({ active, onNext }: HeroProps) {
       </motion.div>
 
       {/* Center hero text with backdrop for readability */}
-      <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center px-6 pointer-events-none">
+      <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center px-5 pt-28 pb-24 md:pt-20 md:pb-16 pointer-events-none">
         <div
           aria-hidden
           className="absolute inset-0 flex items-center justify-center pointer-events-none"
@@ -160,7 +170,7 @@ export default function Hero({ active, onNext }: HeroProps) {
         </div>
         <div className="relative pointer-events-auto flex flex-col items-center max-w-4xl">
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={false}
             animate={mounted ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.3, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           >
@@ -171,9 +181,9 @@ export default function Hero({ active, onNext }: HeroProps) {
           </motion.div>
 
           <motion.h1
-            className="font-display text-[12vw] md:text-[9.5rem] leading-[0.95] tracking-tight mt-6"
+            className="font-display text-[clamp(4rem,18vw,9.5rem)] leading-[0.95] tracking-tight mt-5 md:mt-6"
             style={{ color: "var(--cocoa)", fontWeight: 600 }}
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={mounted ? { opacity: 1 } : {}}
             transition={{ delay: 0.5, duration: 1.2 }}
           >
@@ -181,13 +191,14 @@ export default function Hero({ active, onNext }: HeroProps) {
               <HeroChar text="Re" delay={0.5} />
               <span
                 className="inline-block mx-1 align-baseline"
+                suppressHydrationWarning
                 style={{
                   width: "0.1em",
                   height: "0.55em",
                   background: "linear-gradient(180deg, var(--coral), var(--rust))",
                   borderRadius: "999px",
                   transform: "translateY(0.18em)",
-                  opacity: 0,
+                  opacity: mounted ? 0 : 1,
                   animation: mounted ? "remove-bar-rise 0.8s 0.9s forwards" : "none",
                 }}
               />
@@ -196,9 +207,9 @@ export default function Hero({ active, onNext }: HeroProps) {
           </motion.h1>
 
           <motion.p
-            className="mt-8 max-w-2xl text-lg md:text-2xl leading-relaxed"
+            className="mt-5 md:mt-8 max-w-2xl text-base sm:text-lg md:text-2xl leading-relaxed"
             style={{ color: "var(--cocoa)", opacity: 0.82 }}
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={mounted ? { opacity: 0.82, y: 0 } : {}}
             transition={{ delay: 1.4, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           >
@@ -211,8 +222,8 @@ export default function Hero({ active, onNext }: HeroProps) {
           </motion.p>
 
           <motion.div
-            className="mt-10 flex flex-col sm:flex-row gap-4 pointer-events-auto"
-            initial={{ opacity: 0, y: 24 }}
+            className="mt-7 md:mt-10 flex w-full max-w-sm flex-col sm:max-w-none sm:w-auto sm:flex-row gap-3 sm:gap-4 pointer-events-auto"
+            initial={false}
             animate={mounted ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 1.6, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           >
@@ -232,9 +243,9 @@ export default function Hero({ active, onNext }: HeroProps) {
 
           {/* Clinical trust strip */}
           <motion.div
-            className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 font-mono-display text-[10px] tracking-widest uppercase"
+            className="mt-8 md:mt-12 flex flex-wrap items-center justify-center gap-x-4 md:gap-x-8 gap-y-2 font-mono-display text-[11px] sm:text-xs md:text-sm tracking-widest uppercase"
             style={{ color: "var(--cocoa)", opacity: 0.55 }}
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={mounted ? { opacity: 0.55 } : {}}
             transition={{ delay: 1.9, duration: 1 }}
           >
@@ -242,7 +253,7 @@ export default function Hero({ active, onNext }: HeroProps) {
             <span style={{ color: "var(--marigold)" }}>·</span>
             <span>BLE 5.0 · OTA updatable</span>
             <span style={{ color: "var(--marigold)" }}>·</span>
-            <span>ISO 13462-ready safety layer</span>
+            <span>ISO 13485-ready safety layer</span>
             <span style={{ color: "var(--marigold)" }}>·</span>
             <span>3 operation modes</span>
           </motion.div>
@@ -251,7 +262,7 @@ export default function Hero({ active, onNext }: HeroProps) {
 
       {/* Bottom marquee tagline */}
       <motion.div
-        className="absolute bottom-6 left-0 right-0 overflow-hidden pointer-events-none"
+        className="absolute bottom-4 md:bottom-6 left-0 right-0 overflow-hidden pointer-events-none hidden sm:block"
         initial={{ opacity: 0 }}
         animate={mounted ? { opacity: 1 } : {}}
         transition={{ delay: 2, duration: 1 }}
@@ -301,7 +312,7 @@ function HeroChar({ text, delay }: { text: string; delay: number }) {
         <motion.span
           key={i}
           className="inline-block"
-          initial={{ opacity: 0, y: 80, rotate: -8 }}
+          initial={false}
           animate={{ opacity: 1, y: 0, rotate: 0 }}
           transition={{
             delay: delay + i * 0.08,

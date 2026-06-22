@@ -7,7 +7,7 @@ interface ScrollHintProps {
 export default function ScrollHint({ visible }: ScrollHintProps) {
   return (
     <div
-      className="fixed bottom-8 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center gap-3 transition-all duration-700 pointer-events-none"
+      className="fixed bottom-8 left-1/2 -translate-x-1/2 z-40 hidden sm:flex flex-col items-center gap-3 transition-all duration-700 pointer-events-none"
       style={{
         opacity: visible ? 1 : 0,
         transform: visible ? 'translate(-50%, 0)' : 'translate(-50%, 30px)',

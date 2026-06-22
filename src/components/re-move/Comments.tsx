@@ -118,7 +118,7 @@ export default function Comments({ active }: CommentsProps) {
       }}
     >
       <div className="absolute inset-0 remove-inner-scroll">
-        <div className="min-h-full flex flex-col px-8 md:px-16 lg:px-24 py-20 lg:py-24">
+        <div className="min-h-full flex flex-col px-5 sm:px-8 md:px-16 lg:px-24 py-24 lg:py-24">
 
           {/* Header */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-16">
@@ -127,7 +127,7 @@ export default function Comments({ active }: CommentsProps) {
                 <Star size={11} strokeWidth={2.5} fill="currentColor" />
                 From the first clinical pilot
               </span>
-              <h2 className="font-display text-5xl md:text-7xl mt-6 leading-[1.05] tracking-tight" style={{ color: "var(--cocoa)" }}>
+              <h2 className="font-display text-4xl sm:text-5xl md:text-7xl mt-6 leading-[1.05] tracking-tight" style={{ color: "var(--cocoa)" }}>
                 What clinicians, <br />
                 <em className="italic" style={{ color: "var(--coral)" }}>patients, and families say.</em>
               </h2>
@@ -147,12 +147,12 @@ export default function Comments({ active }: CommentsProps) {
           {/* Testimonial card deck */}
           <div
             ref={containerRef}
-            className="relative grid place-items-center min-h-[32rem] mb-20"
+            className="relative grid place-items-center min-h-[36rem] sm:min-h-[34rem] mb-16 sm:mb-20 overflow-hidden"
             onPointerDown={(e) => setDragStart(e.clientX)}
             onPointerUp={handleDragEnd}
             onPointerCancel={() => setDragStart(null)}
           >
-            <div className="relative w-[20rem] h-[28rem] md:w-[24rem] md:h-[32rem]">
+            <div className="relative w-full max-w-[19rem] h-[33rem] sm:max-w-[22rem] sm:h-[31rem] md:max-w-[24rem] md:h-[32rem]">
               {order.map((testimonialIndex, position) => {
                 const t = TESTIMONIALS[testimonialIndex];
                 const isFront = position === 0;
@@ -195,7 +195,7 @@ export default function Comments({ active }: CommentsProps) {
                       />
                     </div>
                     <div className="absolute top-0 left-0 right-0 h-1.5" style={{ background: t.accent }} />
-                    <div className="absolute inset-0 flex flex-col justify-between p-6 md:p-8 text-white">
+                    <div className="absolute inset-0 flex flex-col justify-between p-5 sm:p-6 md:p-8 text-white">
                       <div className="flex items-start justify-between">
                         <Quote size={32} strokeWidth={1.5} style={{ color: t.accent, opacity: 0.9 }} />
                         <div className="flex gap-0.5">
@@ -205,11 +205,11 @@ export default function Comments({ active }: CommentsProps) {
                         </div>
                       </div>
                       <div className="space-y-5">
-                        <p className="font-display text-base md:text-lg leading-snug italic" style={{ color: "white" }}>
+                        <p className="font-display text-sm sm:text-base md:text-lg leading-snug italic" style={{ color: "white" }}>
                           “{t.quote}”
                         </p>
                         <div>
-                          <p className="font-display text-lg font-semibold" style={{ color: t.accent }}>
+                          <p className="font-display text-base sm:text-lg font-semibold" style={{ color: t.accent }}>
                             {t.author}
                           </p>
                           <p className="font-mono-display text-[10px] tracking-widest uppercase mt-1" style={{ opacity: 0.7 }}>
@@ -239,7 +239,7 @@ export default function Comments({ active }: CommentsProps) {
                 <Activity size={11} strokeWidth={2.5} />
                 Where Re-Move is being used
               </span>
-              <h3 className="font-display text-4xl md:text-5xl mt-6 leading-tight" style={{ color: "var(--cocoa)" }}>
+                <h3 className="font-display text-3xl sm:text-4xl md:text-5xl mt-6 leading-tight" style={{ color: "var(--cocoa)" }}>
                 Four contexts, <br />
                 <em className="italic" style={{ color: "var(--coral)" }}>one platform.</em>
               </h3>
@@ -302,7 +302,7 @@ export default function Comments({ active }: CommentsProps) {
           </div>
 
           {/* Footer stats */}
-          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 pt-8 border-t" style={{ borderColor: "var(--border)" }}>
+          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 pt-8 border-t" style={{ borderColor: "var(--border)" }}>
             {[
               { stat: "4 clinics", label: "Active pilot sites in EU" },
               { stat: "137", label: "Patients onboarded to date" },

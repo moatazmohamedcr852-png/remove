@@ -60,17 +60,17 @@ export default function Contact({ active, onBack }: ContactProps) {
       <div className="absolute inset-0 grid grid-cols-1 lg:grid-cols-5">
 
         {/* Left side — greeting + clinic info */}
-        <div className="lg:col-span-2 flex flex-col justify-between p-8 md:p-12 lg:p-16 relative">
+        <div className="lg:col-span-2 flex flex-col justify-between p-5 sm:p-8 md:p-12 lg:p-16 pt-24 sm:pt-28 lg:pt-16 relative">
           <div>
             <span className="remove-tag">
               <Stethoscope size={11} strokeWidth={2.5} fill="currentColor" />
               Talk to the clinical team
             </span>
-            <h2 className="font-display text-5xl md:text-6xl lg:text-7xl mt-6 leading-[1.0] tracking-tight" style={{ color: "var(--cocoa)" }}>
+            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl mt-6 leading-[1.0] tracking-tight" style={{ color: "var(--cocoa)" }}>
               We answer <br />
               <em className="italic" style={{ color: "var(--coral)" }}>within 48 hours.</em>
             </h2>
-            <p className="mt-6 text-lg leading-relaxed max-w-md" style={{ color: "var(--cocoa)", opacity: 0.82 }}>
+            <p className="mt-6 text-base sm:text-lg leading-relaxed max-w-md" style={{ color: "var(--cocoa)", opacity: 0.82 }}>
               Re-Move is built and supported by a small, multidisciplinary team — engineers, clinicians,
               and patient advocates. When you write to us, you reach a person who can answer technical,
               clinical, and procurement questions in a single thread.
@@ -99,7 +99,7 @@ export default function Contact({ active, onBack }: ContactProps) {
               value="dpo@re-move.health"
             />
 
-            <div className="flex items-center gap-3 pt-4">
+            <div className="flex flex-wrap items-center gap-3 pt-4">
               {[
                 { label: "IEC 62304 in progress", Icon: ShieldCheck },
                 { label: "GDPR compliant", Icon: Check },
@@ -132,7 +132,7 @@ export default function Contact({ active, onBack }: ContactProps) {
         </div>
 
         {/* Right side — form */}
-        <div className="lg:col-span-3 flex items-center justify-center p-8 md:p-12 lg:p-16 relative">
+        <div className="lg:col-span-3 flex items-center justify-center p-5 sm:p-8 md:p-12 lg:p-16 relative">
           <div
             aria-hidden
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[28rem] h-[28rem] rounded-full opacity-15 blur-3xl pointer-events-none"
@@ -180,7 +180,7 @@ export default function Contact({ active, onBack }: ContactProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                className="relative w-full max-w-xl space-y-6"
+                className="relative w-full max-w-xl space-y-5 sm:space-y-6"
               >
                 <FormField
                   label="Your name"
@@ -241,13 +241,13 @@ export default function Contact({ active, onBack }: ContactProps) {
                   >
                     What are you here for?
                   </label>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {INTENTS.map((intent) => (
                       <button
                         key={intent.value}
                         type="button"
                         onClick={() => setFormState({ ...formState, intent: intent.value })}
-                        className="px-4 py-2 rounded-full text-sm transition-all duration-300"
+                        className="px-4 py-2 rounded-full text-sm transition-all duration-300 text-center"
                         style={{
                           background: formState.intent === intent.value ? "var(--coral)" : "transparent",
                           color: formState.intent === intent.value ? "var(--cream)" : "var(--cocoa)",
@@ -296,7 +296,7 @@ export default function Contact({ active, onBack }: ContactProps) {
 
       {/* Footer */}
       <footer
-        className="absolute bottom-0 left-0 right-0 px-8 md:px-12 lg:px-16 py-5 flex flex-col md:flex-row items-center justify-between gap-2 text-[10px] font-mono-display tracking-widest uppercase"
+        className="absolute bottom-0 left-0 right-0 px-5 sm:px-8 md:px-12 lg:px-16 py-5 flex flex-col md:flex-row items-center justify-between gap-2 text-center text-[10px] font-mono-display tracking-widest uppercase"
         style={{
           color: "var(--cocoa)",
           opacity: 0.5,
@@ -359,18 +359,18 @@ function ContactRow({
   value: string;
 }) {
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex items-center gap-4 min-w-0">
       <span
         className="grid place-items-center w-9 h-9 rounded-full flex-shrink-0"
         style={{ background: "var(--cocoa)", color: "var(--cream)" }}
       >
         {icon}
       </span>
-      <div>
+      <div className="min-w-0">
         <div className="font-mono-display text-[10px] tracking-widest uppercase" style={{ color: "var(--cocoa)", opacity: 0.5 }}>
           {label}
         </div>
-        <div className="font-display text-base" style={{ color: "var(--cocoa)" }}>
+        <div className="font-display text-base break-words" style={{ color: "var(--cocoa)" }}>
           {value}
         </div>
       </div>
